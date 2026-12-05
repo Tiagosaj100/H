@@ -13,7 +13,7 @@ const browser = await openBrowser("chrome", {
   browserExecutable: "/opt/pw-browsers/chromium",
   chromiumOptions: { gl: "angle" },
 });
-const composition = await selectComposition({ serveUrl, id: "Samaritan", puppeteerInstance: browser });
+const composition = await selectComposition({ serveUrl, id: process.env.COMP || "Samaritan", puppeteerInstance: browser });
 let n = 0;
 for (const frame of frames) {
   const output = path.join(outDir, `f${String(frame).padStart(4, "0")}.png`);
