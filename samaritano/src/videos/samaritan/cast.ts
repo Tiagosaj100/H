@@ -292,11 +292,8 @@ const shot = (id: number, t: number, cam: CamInfo, out: Stage) => {
   switch (id) {
     case 1: lying(out, cam, t, W_HURT, { expr: vicTalk(t, "plead"), reach: -28 + 4 * Math.sin(t * 9), look: 1 }); break;
     case 2: {
+      // alone on the empty road (far walkers here read as walking in place: they head straight down the camera's line)
       lying(out, cam, t, W_HURT, { expr: "weak" });
-      // the two holy men, far down the road, walking on; the rider on the horizon, coming
-      walker(out, cam, t, W_PRIEST, 19 + (t - a) * 1.0, 0.6, 1, 0, t * 1.0, "neutral", "side");
-      walker(out, cam, t, W_LEV, 24 + (t - a) * 1.1, 0.2, 1, 0, t * 1.1, "neutral", "side");
-      if (t > LA(2) - 0.2) { const x = 52 - (t - LA(2)) * 1.0; donkeyAt(out, cam, t, x + 1.5, 0.3, true, t, true); walker(out, cam, t, W_SAM, x, 0.1, -1, 0, t, "neutral", "side"); }
       break;
     }
     case 3: case 4: { const x = travX(t); walker(out, cam, t, W_VIC, x, 0.3, 1, 0, x + 15, id === 3 ? "smile" : "whistle", "side"); break; }
