@@ -132,6 +132,8 @@ export class World {
     // ---- materials ----
     M.sand = lam("sandHD", () => ({ map: rep(sandTex(), 1, 1) }));
     M.road = lam("roadHD", () => ({ map: roadTex() }));
+    // the road lies 1.2 cm over the sand: pull it toward the camera in depth so it never z-fights the ground
+    M.road.polygonOffset = true; M.road.polygonOffsetFactor = -2; M.road.polygonOffsetUnits = -8;
     M.adobe = lam("adobeHD", () => ({ map: rep(adobeTex(), 1, 1) }));
     M.wood = lam("woodDark", () => ({ color: "#7a5236" }));
     M.beam = lam("beam", () => ({ color: "#8a6040" }));
