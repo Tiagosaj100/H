@@ -234,6 +234,14 @@ export class World {
     for (let i = 0; i < 30; i++) { const x = PX - 60 + r() * 120, zs = 12 + r() * 50; rock(x, zs, 2 + r() * 6, 1 + r() * 4, 600 + i); }
     for (let i = 0; i < 30; i++) { const x = PX - 40 + r() * 80, zs = r() < 0.5 ? 8 + r() * 20 : -10 - r() * 20; if (Math.abs(x - PX) > 7) shrub(x, zs, 0.7 + r() * 0.6, i + 300); }
     b.build(R);
+    // ground first, the road right after it and always on top of it (no depth fight between two flat layers 1 cm apart);
+    // everything drawn later still tests against the road's depth, so rocks and people stay in front of it
+    R.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      if (m.material === M.sand) m.renderOrder = -0.9;
+      if (m.material === M.road) { m.renderOrder = -0.8; M.road.depthTest = false; }
+    });
 
     // warm windows + lantern (emissive, bloom catches them)
     const glowM = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.4, 0.55) }); this.glow.push(glowM);
