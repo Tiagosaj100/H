@@ -300,7 +300,7 @@ export class World {
 
     // ---- the bunker inside (BX): concrete box, timber props, sandbags, the radio table, a swinging bulb ----
     const bx = BX;
-    bIn.add(groundS(bx - 5, bx + 5, -4, 3.6, D0 + 0.001, 10 / 2, 7.6 / 2), M.concreteDark);
+    bIn.add(groundS(bx - 5, bx + 5, -4, 3.6, D0 + 0.008, 10 / 2, 7.6 / 2), M.concreteDark);
     bIn.add(boxS(bx - 5, D0, 3.6, bx + 5, 2.7, 3.9, 2), M.concrete);
     bIn.add(boxS(bx - 5.3, D0, -4, bx - 5, 2.7, 3.9, 2), M.concrete); bIn.add(boxS(bx + 5, D0, -4, bx + 5.3, 2.7, 3.9, 2), M.concrete);
     bIn.add(boxS(bx - 5.3, 2.7, -4, bx + 5.3, 2.95, 3.9), M.concreteDark); // ceiling slab (seen only from below)
@@ -320,7 +320,7 @@ export class World {
 
     // ---- grandma's kitchen (GX): warm wallpaper, fridge with a note, window, counter, a cross ----
     const gx = GX;
-    bIn.add(groundS(gx - 6, gx + 6, -4, 3.2, D0 + 0.001, 12 / 2.5, 7.2 / 2.5), M.floorWood);
+    bIn.add(groundS(gx - 6, gx + 6, -4, 3.2, D0 + 0.008, 12 / 2.5, 7.2 / 2.5), M.floorWood);
     bIn.add(boxS(gx - 6, D0, 3.2, gx + 6, 3.2, 3.5, 2), M.kitchen);
     bIn.add(boxS(gx - 6.3, D0, -4, gx - 6, 3.2, 3.5, 2), M.kitchen); bIn.add(boxS(gx + 6, D0, -4, gx + 6.3, 3.2, 3.5, 2), M.kitchen);
     bIn.add(boxS(gx - 6, D0, 3.12, gx + 6, 0.14, 3.2), M.white);
