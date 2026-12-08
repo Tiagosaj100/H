@@ -126,6 +126,8 @@ const CAM_XZ: [number, number][] = (() => {
 })();
 const clearOf = (x: number, zs: number, rad: number) => CAM_XZ.every(([cx, cz]) => Math.hypot(cx - x, cz - zs) > rad + 1.2);
 
+const INDOOR_SHOTS = new Set([7, 25, 26, 27, 28, 29, 30]);
+
 export class World {
   root = new THREE.Group();
   private pool = new Pool();
@@ -147,6 +149,7 @@ export class World {
   private headMat: THREE.MeshBasicMaterial;
   private bulb: THREE.Group; private bulbMat: THREE.MeshBasicMaterial;
   private kitchenWin: THREE.MeshBasicMaterial;
+  private sandMat!: THREE.Material;
 
   constructor(_kit: Kit) {
     const R = this.root, M: Record<string, THREE.Material> = {};
@@ -191,6 +194,7 @@ export class World {
 
     // ---- materials ----
     M.sand = lam("sand", () => ({ map: rep(sandTex(), 1, 1) }));
+    this.sandMat = M.sand;
     M.dune = lam("dune", () => ({ color: "#e0bd84" }));
     M.dune2 = lam("dune2", () => ({ color: "#d6ad74" }));
     M.ridge = lam("ridge", () => ({ color: "#c99d68" }));
@@ -369,6 +373,8 @@ export class World {
     const night = light === "night";
     for (const m of this.lampMats) m.color.setRGB(...((night ? [3.2, 2.8, 1.8] : [0.9, 0.9, 0.85]) as [number, number, number]));
     this.army.visible = ARMY_SHOTS.has(id);
+    // indoor shots (kitchen, bunker): the desert sand plane fights the floor at x 1000+, so it is simply hidden there
+    this.sandMat.visible = !INDOOR_SHOTS.has(id);
     this.army.position.z = -armyZ(t); this.army.scale.setScalar(1.35);
     this.headMat.color.setRGB(...((night ? [3.2, 2.8, 1.8] : [0.5, 0.48, 0.4]) as [number, number, number]));
     // the bulb swings after every thud
