@@ -34,11 +34,11 @@ Tempos são do áudio gerado (10:58).
 | 16 | 5:55 | Contrato com a Estrela; boneca Maquiadinha | Lista de texto | **Falta: foto da boneca Maquiadinha da Jacky ou anúncio da Estrela** |
 | 17 | 6:10 | Saída do SBT em 31 de outubro de 2003 | Trecho com a data na tela e a frase | Tenho |
 | 18 | 6:33 | Didi, o Cupido Trapalhão, com Renato Aragão | Cartão de texto | **Falta: cartaz do filme ou cena com Renato Aragão** |
-| 19 | 6:45 | Insônia na RedeTV!, jogos com ligações do público | Trecho de quiz com telefone | **Confirme: o trecho é do Insônia? Se não for, falta a imagem do programa** |
+| 19 | 6:45 | Insônia na RedeTV!, jogos com ligações do público | Trecho de quiz com telefone | **Confirmado: quiz da RedeTV!, que também passava em outros canais. Rótulo: Insônia** |
 | 20 | 7:09 | Território Livre, Papo Sério, Espaço Interior, Alphamotor, ClicTV | Linha do tempo de texto | Falta logos ou imagens (opcional) |
-| **21** | **7:48** | **Acidente no Rodoanel em 25 de agosto de 2009, carro colidiu com uma carreta; UTI; primeira entrevista ao Programa do Ratinho** | **Foto do carro acidentado (ilustrativa) + trechos da entrevista dela com áudio** | **Tenho. Confirme: a foto do carro é do acidente dela?** |
+| **21** | **7:48** | **Acidente no Rodoanel em 25 de agosto de 2009, carro colidiu com uma carreta; UTI; primeira entrevista ao Programa do Ratinho** | **Foto do carro acidentado (ilustrativa) + trechos da entrevista dela com áudio** | **Tenho. Foto do carro confirmada como o carro do acidente. Trecho de notícia com o resgate (sem bordas vermelhas), mais dois trechos da entrevista** |
 | 22 | 8:16 | Jurada do Raul Gil (Festival da Música Infantil), recusa do A Fazenda, Super Viajante, Alfinetas | Linha do tempo de texto | **Falta: foto ou trecho do Raul Gil com ela no Festival da Música Infantil** |
-| 23 | 8:49 | Quiz TV na MTV; A Chance (caça-níquel, palavra embaralhada) | Trecho de "Forme a palavra" com palavra embaralhada | **Confirme: o trecho "Forme a palavra" é do A Chance? Falta a imagem do Quiz TV da MTV** |
+| 23 | 8:49 | Quiz TV na MTV; A Chance (caça-níquel, palavra embaralhada) | Trecho de "Forme a palavra" com palavra embaralhada | **Confirmado: "Forme a palavra" é do A Chance. Falta a imagem do Quiz TV da MTV** |
 | 24 | 9:24 | Plantão Animal (RedeTV!, 2016); Trilha de Sexta (R7, 2020) | Linha do tempo de texto | **Falta: foto ou logo do Plantão Animal e do Trilha de Sexta** |
 | 25 | 9:34 | Jacky Brasil, Criança ajuda criança (GRENDACC), Amor à criança especial, Anjos da Moda, APAE | Lista de texto | **Falta: fotos de campanha (Anjos da Moda, desfile da APAE ou visita do Jacky Brasil)** |
 | 26 | 10:21 | Quase trinta anos de carreira | Foto atual (café) | Tenho |
@@ -65,11 +65,11 @@ Tempos são do áudio gerado (10:58).
 11. Logos ou telas dos programas de rádio e TV do parágrafo 20.
 12. Foto de Fantasia (1997) com data, se existir (parágrafo 7).
 
-## Confirmações que preciso de você
-- A foto do carro (2069abd1) é do acidente dela? Se não for, mantenho como "foto ilustrativa".
-- O trecho do quiz por telefone é do Insônia (RedeTV!)?
-- O trecho "Forme a palavra" é do A Chance?
-- Os trechos de entrevista (0e2b4cb7) não mostram o filho nem detalhes médicos. Os segmentos foram escolhidos para isso. Confirme se está ok.
+## Confirmações (respondidas)
+- Foto do carro (2069abd1): é o carro do acidente dela.
+- Quiz por telefone: é da RedeTV!, mas passava em outros canais. Rótulo "Insônia".
+- Trecho "Forme a palavra": é do A Chance.
+- Trechos de entrevista: sem o filho e sem detalhes médicos.
 
 ## Partes que a narração não cobre
 - **Por que ela sumiu:** a narração v2 não explica isso e não tenho fonte verificada. Se quiser incluir, me mande o texto com a fonte, e eu gero um novo áudio.
@@ -78,5 +78,5 @@ Tempos são do áudio gerado (10:58).
 ## Correções feitas nesta versão
 - Parágrafos 9, 10 e 11 estavam com imagens deslocadas em um parágrafo: Eliana, Auê Auê e a audiência agora estão no lugar certo.
 - Abertura sem vinheta de capa: começa com trecho do Bom Dia & Cia, trecho de jogo e a selfie com o nome.
-- Acidente: foto do carro e trechos da entrevista dela, com áudio original.
+- Acidente: foto do carro, trecho da notícia com o resgate (recorte sem as bordas vermelhas, sem áudio) e dois trechos da entrevista dela, com áudio original.
 - Início do CTA: a capa parada virou trecho de TV com os botões.
