@@ -1,0 +1,19 @@
+{
+  "name": "dossie-petkovic-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Petkovic out/video.mp4 --browser-executable=/opt/pw-browsers/chromium --codec=h264 --crf=18 --concurrency=4 --gl=angle"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "typescript": "^5.6.0"
+  }
+}
