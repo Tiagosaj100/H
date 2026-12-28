@@ -62,24 +62,30 @@ const PHRASES: {s: number; e: number; idx: number[]}[] = [];
   });
 }
 
-type Scene =
-  | {p: number; k: 'cover'; title: string; sub: string; mode: 'full' | 'corner'}
-  | {p: number; k: 'clip'; src: string; label: string; text: string}
-  | {p: number; k: 'photo'; src: string; label: string; caption: string; credit: string; fit?: 'cover' | 'contain'}
-  | {p: number; k: 'year'; year: string; title: string; sub: string}
-  | {p: number; k: 'count'; year: string; to: number; label: string; sub: string}
-  | {p: number; k: 'list'; label: string; title: string; items: string[]}
-  | {p: number; k: 'timeline'; label: string; title: string; items: [string, string][]}
-  | {p: number; k: 'albums'; label: string}
-  | {p: number; k: 'scramble'; src: string; label: string; word: string}
-  | {p: number; k: 'ctaStart'}
-  | {p: number; k: 'ctaMid'}
-  | {p: number; k: 'ctaEnd'};
+type Timing = {p?: number; off?: number; at?: number; len?: number};
+type Body =
+  | {k: 'cover'; title: string; sub: string; mode: 'full' | 'corner'}
+  | {k: 'clip'; src: string; label: string; text: string; sound?: boolean}
+  | {k: 'photo'; src: string; label: string; caption: string; credit: string; fit?: 'cover' | 'contain'; blur?: boolean}
+  | {k: 'hero'; src: string; title: string; sub: string}
+  | {k: 'year'; year: string; title: string; sub: string}
+  | {k: 'count'; year: string; to: number; label: string; sub: string}
+  | {k: 'list'; label: string; title: string; items: string[]}
+  | {k: 'timeline'; label: string; title: string; items: [string, string][]}
+  | {k: 'albums'; label: string}
+  | {k: 'scramble'; src: string; label: string; word: string}
+  | {k: 'ctaStart'}
+  | {k: 'ctaMid'}
+  | {k: 'ctaEnd'};
+type Scene = Timing & Body;
 
-// Um bloco visual por parágrafo da narração (v2). Os tempos vêm do alinhamento de fala.
+// Roteiro visual: 'p' = parágrafo da narração; 'at' = segundo absoluto; 'off' = deslocamento dentro do parágrafo.
 const SCENES: Scene[] = [
-  {p: 0, k: 'cover', mode: 'full', title: 'Jackeline Petkovic', sub: 'A Jacky · Dossiê Nostalgia'},
-  {p: 1, k: 'clip', src: 'clips/puzzle_intro.mp4', label: 'Anos 90', text: 'O telefone entra na brincadeira'},
+  // Abertura: sem vinheta de capa. TV, depois a foto dela, com o nome sobre a foto.
+  {at: 0, len: 3.2, k: 'clip', src: 'clips/bdc_logo.mp4', label: 'Bom Dia & Cia', text: 'A manhã do SBT, com a Jacky'},
+  {at: 3.2, len: 3.2, k: 'clip', src: 'clips/forme_palavra.mp4', label: 'Jogos por telefone', text: 'Palavras embaralhadas na TV aberta'},
+  {at: 6.4, len: 3.9, k: 'hero', src: 'photos/selfie.jpg', title: 'Jackeline Petkovic', sub: 'A Jacky'},
+  {p: 1, k: 'clip', src: 'clips/bdc_jackie.mp4', label: 'Anos 90', text: 'A companhia de quem acordava cedo'},
   {p: 2, k: 'photo', src: 'photos/fantasia_25anos.jpg', label: 'Fantasia', caption: 'As apresentadoras do Fantasia, 25 anos depois', credit: 'Reprodução de matéria · recorte', fit: 'contain'},
   {p: 3, k: 'list', label: 'Nesta história', title: 'Seis capítulos', items: ['Os primeiros programas', 'As manhãs do SBT', 'A carreira na música', 'Jogos por telefone', 'Um acidente que comoveu o país', 'Trabalho social']},
   {p: 4, k: 'ctaStart'},
@@ -87,9 +93,9 @@ const SCENES: Scene[] = [
   {p: 6, k: 'count', year: '1997', to: 12000, label: 'Fantasia · estreia em 1 de dezembro', sub: 'candidatas disputaram uma vaga de apresentadora'},
   {p: 7, k: 'photo', src: 'photos/fantasia_grupo.jpg', label: 'Fantasia', caption: 'Foto de arquivo', credit: 'Recorte', fit: 'contain'},
   {p: 8, k: 'year', year: '1998', title: 'Bom Dia & Cia', sub: 'Piloto gravado numa quarta · no ar em 21 de setembro'},
-  {p: 9, k: 'clip', src: 'clips/bdc_logo.mp4', label: 'Arquivo · Bom Dia & Cia', text: 'A manhã do SBT'},
-  {p: 10, k: 'photo', src: 'photos/eliana_1997.jpg', label: 'Antes de Jacky', caption: 'Eliana no SBT, apresentadora original do Bom Dia & Cia', credit: 'Divulgação · recorte', fit: 'contain'},
-  {p: 11, k: 'clip', src: 'clips/bdc_jackie.mp4', label: 'Tchurminha', text: 'Auê Auê virou a abertura do programa'},
+  {p: 9, k: 'photo', src: 'photos/eliana_umbrella.jpg', label: 'Antes de Jacky', caption: 'Eliana, apresentadora do Bom Dia & Cia antes de Jackeline', credit: 'Divulgação · recorte', fit: 'contain'},
+  {p: 10, k: 'clip', src: 'clips/bdc_jackie.mp4', label: 'Tchurminha', text: 'Auê Auê virou a abertura do programa'},
+  {p: 11, k: 'photo', src: 'photos/ensaio_praia.jpg', label: 'Revistas', caption: 'Ensaios de revista', credit: 'Divulgação · recorte', fit: 'contain', blur: true},
   {p: 12, k: 'list', label: 'Além do programa', title: 'Outras atrações', items: ['Festolândia e Sábado Animado', 'SBT Palace Hotel', 'Dia da Criança com Hebe Camargo (2001)', 'Meu Cunhado e A Praça é Nossa', 'Dublagem: A Tartaruga Manuelita e Mamãe, Virei um Peixe']},
   {p: 13, k: 'ctaMid'},
   {p: 14, k: 'albums', label: 'Discografia'},
@@ -99,7 +105,10 @@ const SCENES: Scene[] = [
   {p: 18, k: 'year', year: '2003', title: 'Didi, o Cupido Trapalhão', sub: 'Cinema com Renato Aragão · depois Cursinho do Leão (Band) e Metamorphoses (Record)'},
   {p: 19, k: 'clip', src: 'clips/quiz_phone_2.mp4', label: 'Insônia · RedeTV!', text: 'Ligações do público · de 2006 a 2007'},
   {p: 20, k: 'timeline', label: 'Rádio, TV e internet', title: 'Depois da RedeTV!', items: [['2008', 'Território Livre, na Rede 21'], ['2009', 'Papo Sério, na rádio, depois Boa Tarde, Jacky'], ['2009', 'Espaço Interior, na TV Alphaville'], ['2010', 'Alphamotor, na Record'], ['2010', 'Território com Jackeline Petkovic, na ClicTV']]},
-  {p: 21, k: 'year', year: '2009', title: 'Um momento difícil', sub: 'Acidente no Rodoanel em 25 de agosto · alta em 29 de agosto'},
+  // Acidente: foto do carro, depois a fala dela na entrevista (áudio original, trechos curtos)
+  {p: 21, off: 0, len: 8, k: 'photo', src: 'photos/acidente_carro.jpg', label: '2009 · Acidente', caption: 'Foto ilustrativa de acidente de trânsito', credit: 'Divulgação · recorte', fit: 'contain', blur: true},
+  {p: 21, off: 8, len: 12, k: 'clip', src: 'clips/entrevista_a.mp4', label: 'Entrevista · Programa do Ratinho', text: '', sound: true},
+  {p: 21, off: 20, len: 8, k: 'clip', src: 'clips/entrevista_b.mp4', label: 'Entrevista · Programa do Ratinho', text: '', sound: true},
   {p: 22, k: 'timeline', label: 'Carreira', title: 'Seguindo em frente', items: [['2010', 'Jurada do Festival da Música Infantil, no Raul Gil'], ['2011', 'Convite do reality A Fazenda, recusado'], ['2011', 'Super Viajante, na CNT'], ['2012', 'Alfinetas, na CNT']]},
   {p: 23, k: 'scramble', src: 'clips/forme_palavra.mp4', label: 'A Chance · jogos por telefone', word: 'TELEFONE'},
   {p: 24, k: 'timeline', label: 'Anos recentes', title: 'De volta à TV', items: [['2016', 'Plantão Animal, na RedeTV!'], ['2020', 'Trilha de Sexta, no Portal R7']]},
@@ -237,31 +246,38 @@ const CoverCorner: React.FC<{dur: number; title: string}> = ({dur, title}) => {
   );
 };
 
-const Clip: React.FC<{dur: number; src: string; label: string; text: string}> = ({dur, src, label, text}) => {
+const Clip: React.FC<{dur: number; src: string; label: string; text: string; sound?: boolean}> = ({dur, src, label, text, sound}) => {
   const f = useCurrentFrame();
   const z = kenBurns(dur, 1.0, 1.03);
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{transform: `scale(${z})`}}>
-        <OffthreadVideo src={staticFile(src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        <OffthreadVideo src={staticFile(src)} muted={!sound} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(40,1,43,0.0) 55%, rgba(40,1,43,0.7) 100%)'}} />
       <Tag label={label} />
-      <div style={{position: 'absolute', left: 72, top: 150, maxWidth: 1300, background: 'rgba(40,1,43,0.72)', borderRadius: 12, padding: '10px 22px', fontFamily: FONT, fontWeight: 800, fontSize: 40, lineHeight: 1.2, color: CREAM, opacity: interpolate(f, [8, 20], [0, 1], {extrapolateRight: 'clamp'})}}>
-        {text}
-      </div>
+      {text ? (
+        <div style={{position: 'absolute', left: 72, top: 150, maxWidth: 1300, background: 'rgba(40,1,43,0.72)', borderRadius: 12, padding: '10px 22px', fontFamily: FONT, fontWeight: 800, fontSize: 40, lineHeight: 1.2, color: CREAM, opacity: interpolate(f, [8, 20], [0, 1], {extrapolateRight: 'clamp'})}}>
+          {text}
+        </div>
+      ) : null}
       <div style={{position: 'absolute', right: 72, bottom: 210, fontFamily: FONT, fontSize: 20, color: CREAM, opacity: 0.8}}>Trecho de arquivo</div>
     </AbsoluteFill>
   );
 };
 
-const Photo: React.FC<{dur: number; src: string; label: string; caption: string; credit: string; fit?: 'cover' | 'contain'}> = ({dur, src, label, caption, credit, fit}) => {
+const Photo: React.FC<{dur: number; src: string; label: string; caption: string; credit: string; fit?: 'cover' | 'contain'; blur?: boolean}> = ({dur, src, label, caption, credit, fit, blur}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const z = kenBurns(dur, 1.0, 1.05);
   const s = spring({frame: f - 4, fps, config: {damping: 200}});
   return (
     <AbsoluteFill>
+      {blur ? (
+        <AbsoluteFill style={{overflow: 'hidden'}}>
+          <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(30px) brightness(0.5)', transform: 'scale(1.2)'}} />
+        </AbsoluteFill>
+      ) : null}
       <div
         style={{
           position: 'absolute',
@@ -283,6 +299,27 @@ const Photo: React.FC<{dur: number; src: string; label: string; caption: string;
       <Tag label={label} />
       <div style={{position: 'absolute', left: 380, right: 380, bottom: 150, fontFamily: FONT, fontWeight: 800, fontSize: 34, color: CREAM, textAlign: 'center'}}>{caption}</div>
       <Credit text={credit} />
+    </AbsoluteFill>
+  );
+};
+
+const Hero: React.FC<{dur: number; src: string; title: string; sub: string}> = ({dur, src, title, sub}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const z = kenBurns(dur, 1.0, 1.06);
+  const s = spring({frame: f - 3, fps, config: {damping: 200}});
+  return (
+    <AbsoluteFill style={{fontFamily: FONT}}>
+      <AbsoluteFill style={{overflow: 'hidden'}}>
+        <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(28px) brightness(0.55)', transform: 'scale(1.15)'}} />
+      </AbsoluteFill>
+      <div style={{position: 'absolute', left: 1040, top: 60, width: 640, height: 960, borderRadius: 16, overflow: 'hidden', border: `5px solid ${ORANGE}`, boxShadow: '0 24px 70px rgba(0,0,0,0.6)', transform: `scale(${(0.97 + s * 0.03) * z})`}}>
+        <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      </div>
+      <div style={{position: 'absolute', left: 120, top: 380, width: 820, opacity: s, transform: `translateX(${(1 - s) * -40}px)`}}>
+        <div style={{color: CREAM, fontWeight: 900, fontSize: 120, lineHeight: 1.02, textShadow: '0 6px 24px rgba(0,0,0,0.6)'}}>{title}</div>
+        <div style={{marginTop: 24, display: 'inline-block', background: ORANGE, color: PLUM, fontWeight: 900, fontSize: 44, padding: '10px 24px', borderRadius: 8}}>{sub}</div>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -439,22 +476,22 @@ const PulseBtn: React.FC<{text: string; bg: string; delay: number}> = ({text, bg
   );
 };
 
-const CtaStart: React.FC<{dur: number}> = ({dur}) => {
+const CtaStart: React.FC<{dur: number}> = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const s = spring({frame: f - 2, fps, config: {damping: 200}});
   return (
     <AbsoluteFill style={{fontFamily: FONT}}>
-      <div style={{position: 'absolute', left: 120, top: 280, width: 760, height: 428, borderRadius: 14, overflow: 'hidden', border: `4px solid ${ORANGE}`, transform: `scale(${0.95 + s * 0.05})`, opacity: s}}>
-        <Img src={staticFile('cover/cover.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-      </div>
-      <div style={{position: 'absolute', left: 960, right: 120, top: 330, color: CREAM, fontWeight: 900, fontSize: 84, lineHeight: 1.1, opacity: s}}>Antes de começar</div>
-      <div style={{position: 'absolute', left: 960, top: 500, display: 'flex', gap: 26, flexWrap: 'wrap'}}>
+      <AbsoluteFill>
+        <OffthreadVideo src={staticFile('clips/quiz_phone_1.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(40,1,43,0.92) 0%, rgba(40,1,43,0.55) 55%, rgba(40,1,43,0.25) 100%)'}} />
+      <div style={{position: 'absolute', left: 120, top: 330, color: CREAM, fontWeight: 900, fontSize: 96, lineHeight: 1.05, opacity: s, transform: `translateX(${(1 - s) * -40}px)`}}>Antes de começar</div>
+      <div style={{position: 'absolute', left: 120, top: 500, color: CREAM, fontWeight: 700, fontSize: 40, opacity: s}}>Ajuda o vídeo a chegar a mais gente</div>
+      <div style={{position: 'absolute', left: 120, top: 600, display: 'flex', gap: 26}}>
         <PulseBtn text="DEIXA O LIKE" bg={ORANGE} delay={14} />
         <PulseBtn text="INSCREVA-SE" bg={MINT} delay={26} />
       </div>
-      <div style={{position: 'absolute', left: 960, top: 640, color: CREAM, fontWeight: 700, fontSize: 36, opacity: s}}>Ajuda o vídeo a chegar a mais gente</div>
-      {dur > 0 ? null : null}
     </AbsoluteFill>
   );
 };
@@ -512,10 +549,13 @@ const SceneView: React.FC<{scene: Scene; dur: number}> = ({scene, dur}) => {
       body = scene.mode === 'full' ? <CoverFull dur={dur} title={scene.title} sub={scene.sub} /> : <CoverCorner dur={dur} title={scene.title} />;
       break;
     case 'clip':
-      body = <Clip dur={dur} src={scene.src} label={scene.label} text={scene.text} />;
+      body = <Clip dur={dur} src={scene.src} label={scene.label} text={scene.text} sound={scene.sound} />;
       break;
     case 'photo':
-      body = <Photo dur={dur} src={scene.src} label={scene.label} caption={scene.caption} credit={scene.credit} fit={scene.fit} />;
+      body = <Photo dur={dur} src={scene.src} label={scene.label} caption={scene.caption} credit={scene.credit} fit={scene.fit} blur={scene.blur} />;
+      break;
+    case 'hero':
+      body = <Hero dur={dur} src={scene.src} title={scene.title} sub={scene.sub} />;
       break;
     case 'year':
       body = <Year dur={dur} year={scene.year} title={scene.title} sub={scene.sub} />;
@@ -615,24 +655,23 @@ const Watermark: React.FC = () => (
 
 export const Petkovic: React.FC = () => {
   const {fps, durationInFrames} = useVideoConfig();
-  const starts = SCENES.map((s, i) => (i === 0 ? 0 : Math.max(0, Math.round((PARAS[s.p].s - 0.3) * fps))));
+  const startOf = (s: Scene): number => (s.at !== undefined ? s.at : Math.max(0, PARAS[s.p ?? 0].s - 0.3 + (s.off ?? 0)));
+  const items = SCENES.map((s) => ({s, from: Math.round(startOf(s) * fps)})).sort((a, b) => a.from - b.from);
   return (
     <AbsoluteFill style={{fontFamily: FONT, color: CREAM}}>
       <Background />
-      {SCENES.map((s, i) => {
-        const from = starts[i];
-        const to = i + 1 < SCENES.length ? starts[i + 1] : durationInFrames;
-        const len = Math.max(1, to - from);
+      {items.map((it, i) => {
+        const next = i + 1 < items.length ? items[i + 1].from : durationInFrames;
+        const len = Math.max(1, it.s.len !== undefined ? Math.round(it.s.len * fps) : next - it.from);
         return (
-          <Sequence key={i} from={from} durationInFrames={len}>
-            <SceneView scene={s} dur={len} />
+          <Sequence key={i} from={it.from} durationInFrames={len}>
+            <SceneView scene={it.s} dur={len} />
           </Sequence>
         );
       })}
       <Watermark />
       <Captions />
       <Audio src={staticFile('narracao.wav')} />
-      {DUR > 0 ? null : null}
     </AbsoluteFill>
   );
 };
