@@ -16,6 +16,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import timing from './timing.json';
+import {PAUSES, vOf, pauseStartV, nOf, paraStartN} from './timeline';
 
 // Paleta do canal (medida na capa)
 const PLUM = '#28012B';
@@ -92,7 +93,7 @@ const SCENES: Scene[] = [
   {p: 5, k: 'clip', src: 'clips/fantasia_telefone.mp4', label: 'Fantasia · ligação ao vivo', text: 'Quem estava em casa podia ligar e participar'},
   {p: 6, off: 0, len: 12, k: 'count', year: '1997', to: 12000, label: 'Fantasia · estreia em 1 de dezembro', sub: 'candidatas disputaram uma vaga de apresentadora'},
   {p: 6, off: 12, len: 10, k: 'clip', src: 'clips/fantasia_logo.mp4', label: 'Fantasia · SBT', text: ''},
-  {p: 7, off: 0, len: 9, k: 'clip', src: 'clips/fantasia_jogo.mp4', label: 'Fantasia · brincadeira', text: 'Ela comandava as brincadeiras com o público'},
+  {p: 7, off: 0, len: 9, k: 'clip', src: 'clips/fantasia_grupo.mp4', label: 'Fantasia · brincadeira', text: 'Ela comandava as brincadeiras com o público'},
   {p: 7, off: 9, len: 9, k: 'photo', src: 'photos/fantasia_thumb.jpg', label: 'Fantasia', caption: 'Apresentadora do Fantasia', credit: 'Reprodução · recorte', fit: 'contain'},
   {p: 8, off: 0, len: 9, k: 'clip', src: 'clips/bdc_pilot.mp4', label: 'Bom Dia & Cia', text: 'Silvio Santos chamou Jackeline para o programa'},
   {p: 8, off: 9, len: 11, k: 'year', year: '1998', title: 'Bom Dia & Cia', sub: 'Piloto gravado numa quarta · no ar em 21 de setembro'},
@@ -110,16 +111,15 @@ const SCENES: Scene[] = [
   {p: 17, k: 'clip', src: 'clips/bdc_2003.mp4', label: '31 de outubro de 2003', text: '"Foi uma decisão da emissora e não cabe questionamento."'},
   {p: 18, off: 0, len: 9, k: 'photo', src: 'photos/didi_poster.jpg', label: 'Cinema · 2003', caption: 'Didi, o Cupido Trapalhão, com Renato Aragão', credit: 'Cartaz · recorte', fit: 'contain'},
   {p: 18, off: 9, len: 4, k: 'year', year: '2003', title: 'Cursinho e Metamorphoses', sub: 'Cursinho do Leão (Band) · Metamorphoses (Record)'},
-  {p: 19, k: 'clip', src: 'clips/quiz_phone_2.mp4', label: 'Insônia', text: 'Ligações do público · de 2006 a 2007'},
+  {p: 19, k: 'clip', src: 'clips/quiz_phone_1.mp4', label: 'Insônia', text: 'Ligações do público · de 2006 a 2007'},
   {p: 20, off: 0, len: 13, k: 'photo', src: 'photos/logos_p20.jpg', label: 'Emissoras e programas', caption: 'Programas e emissoras de 2008 a 2010', credit: 'Logos · recorte', fit: 'contain'},
   {p: 20, off: 13, len: 26.6, k: 'timeline', label: 'Rádio, TV e internet', title: 'Depois da RedeTV!', items: [['2008', 'Território Livre, na Rede 21'], ['2009', 'Papo Sério, na rádio, depois Boa Tarde, Jacky'], ['2009', 'Espaço Interior, na TV Alphaville'], ['2010', 'Alphamotor, na Record'], ['2010', 'Território com Jackeline Petkovic, na ClicTV']]},
   // Acidente: foto do carro, depois a fala dela na entrevista (áudio original, trechos curtos)
-  {p: 21, off: 0, len: 4, k: 'photo', src: 'photos/acidente_carro.jpg', label: '2009 · Acidente', caption: 'O carro do acidente', credit: 'Divulgação · recorte', fit: 'contain', blur: true},
-  {p: 21, off: 4, len: 6, k: 'clip', src: 'clips/news_rodoanel.mp4', label: 'Notícia do acidente', text: '', sound: false},
-  {p: 21, off: 10, len: 12, k: 'clip', src: 'clips/entrevista_a.mp4', label: 'Entrevista · Programa do Ratinho', text: '', sound: true},
-  {p: 21, off: 22, len: 6, k: 'clip', src: 'clips/entrevista_b.mp4', label: 'Entrevista · Programa do Ratinho', text: '', sound: true},
-  {p: 22, off: 0, len: 16, k: 'timeline', label: 'Carreira', title: 'Seguindo em frente', items: [['2010', 'Jurada do Festival da Música Infantil, no Raul Gil'], ['2011', 'Convite do reality A Fazenda, recusado'], ['2011', 'Super Viajante, na CNT'], ['2012', 'Alfinetas, na CNT']]},
-  {p: 22, off: 16, len: 16.3, k: 'photo', src: 'photos/logo_alfinetadas.jpg', label: 'Alfinetas · CNT', caption: 'Alfinetas, na CNT', credit: 'Logo · recorte', fit: 'contain'},
+  {p: 21, off: 0, len: 10, k: 'photo', src: 'photos/acidente_carro.jpg', label: '2009 · Acidente', caption: 'O carro do acidente', credit: 'Divulgação · recorte', fit: 'contain', blur: true},
+  {p: 21, off: 10, len: 6, k: 'clip', src: 'clips/news_rodoanel.mp4', label: 'Notícia do acidente', text: '', sound: false},
+  {p: 21, off: 16, len: 12, k: 'photo', src: 'photos/acidente_carro.jpg', label: 'Rodoanel · 25 de agosto de 2009', caption: 'Ela ficou internada na UTI', credit: 'Divulgação · recorte', fit: 'contain', blur: true},
+  {p: 22, off: 0, len: 16, k: 'timeline', label: 'Carreira', title: 'Seguindo em frente', items: [['2010', 'Jurada do Festival da Música Infantil, no Raul Gil'], ['2011', 'Convite do reality A Fazenda, recusado'], ['2011', 'Super Viajante, na CNT'], ['2012', 'Alfinetadas, na CNT']]},
+  {p: 22, off: 16, len: 16.3, k: 'photo', src: 'photos/logo_alfinetadas.jpg', label: 'Alfinetadas · CNT', caption: 'Alfinetadas, na CNT', credit: 'Logo · recorte', fit: 'contain'},
   {p: 23, off: 0, len: 10, k: 'photo', src: 'photos/logos_p23.jpg', label: 'Quiz TV e A Chance', caption: 'Quiz TV, na MTV, e A Chance', credit: 'Logos · recorte', fit: 'contain'},
   {p: 23, off: 10, len: 12, k: 'photo', src: 'photos/a_chance.jpg', label: 'A Chance · jogos por telefone', caption: 'O telespectador ligava e respondia ao enigma', credit: 'Recorte de TV', fit: 'contain'},
   {p: 23, off: 22, len: 13, k: 'scramble', src: 'clips/forme_palavra.mp4', label: 'A Chance · jogos por telefone', word: 'TELEFONE'},
@@ -601,10 +601,30 @@ const SceneView: React.FC<{scene: Scene; dur: number}> = ({scene, dur}) => {
   return <AbsoluteFill style={{opacity: op}}>{body}</AbsoluteFill>;
 };
 
+const PauseView: React.FC<{clip: string; label: string; text: string}> = ({clip, label, text}) => {
+  const f = useCurrentFrame();
+  const fade = interpolate(f, [0, 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{background: PLUM, opacity: fade}}>
+      <AbsoluteFill>
+        <OffthreadVideo src={staticFile(clip)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(40,1,43,0.0) 55%, rgba(40,1,43,0.7) 100%)'}} />
+      <Tag label={label} />
+      <div style={{position: 'absolute', right: 72, top: 60, fontFamily: FONT, fontSize: 22, color: CREAM, opacity: 0.85}}>Som original do trecho</div>
+      {text ? (
+        <div style={{position: 'absolute', left: 72, bottom: 150, background: 'rgba(40,1,43,0.72)', borderRadius: 12, padding: '10px 22px', fontFamily: FONT, fontWeight: 800, fontSize: 40, color: CREAM}}>
+          {text}
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
 const Captions: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = frame / fps;
+  const t = nOf(frame / fps) ?? -10;
   const ph = PHRASES.find((p) => t >= p.s - 0.15 && t <= p.e + 0.35);
   if (!ph) return null;
   let active = -1;
@@ -668,7 +688,7 @@ const Watermark: React.FC = () => (
 
 export const Petkovic: React.FC = () => {
   const {fps, durationInFrames} = useVideoConfig();
-  const startOf = (s: Scene): number => (s.at !== undefined ? s.at : Math.max(0, PARAS[s.p ?? 0].s - 0.3 + (s.off ?? 0)));
+  const startOf = (s: Scene): number => (s.at !== undefined ? s.at : vOf(paraStartN(s.p ?? 0, PARAS[s.p ?? 0].s) + (s.off ?? 0)));
   const items = SCENES.map((s) => ({s, from: Math.round(startOf(s) * fps)})).sort((a, b) => a.from - b.from);
   return (
     <AbsoluteFill style={{fontFamily: FONT, color: CREAM}}>
@@ -682,6 +702,11 @@ export const Petkovic: React.FC = () => {
           </Sequence>
         );
       })}
+      {PAUSES.map((q, i) => (
+        <Sequence key={'pausa' + i} from={Math.round(pauseStartV(q) * fps)} durationInFrames={Math.round(q.d * fps)}>
+          <PauseView clip={q.clip} label={q.label} text={q.text} />
+        </Sequence>
+      ))}
       <Watermark />
       <Captions />
       <Audio src={staticFile('narracao.wav')} />

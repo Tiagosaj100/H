@@ -99,3 +99,14 @@ Tempos são do áudio gerado (10:58).
 | 12 | Print do Fantasia e vídeo de 10:22 | P6, P7 e P5 | Trechos do Fantasia (320x240, baixa resolução) |
 
 Faltando: Silvio Santos (P8), foto de Jackeline no Raul Gil (P22), Maquiadinha (P16), Quiz TV da MTV (P23), Trilha de Sexta (P24), campanhas (P25).
+
+## Rodada 4: pausas com som e Alfinetadas
+
+- Quatro pausas na narração, com o áudio original do trecho. A fala para, o trecho toca e a narração volta:
+  - Antes do parágrafo 7: Fantasia, 8 s (jogo do Fantasia, com som).
+  - Antes do parágrafo 11: Bom Dia & Cia, 8 s (primeiros segundos do vídeo enviado).
+  - Antes do parágrafo 20: ligação ao vivo de quiz, 7 s.
+  - Antes do parágrafo 22: entrevista ao Programa do Ratinho, 20 s ("estava a 90 por hora" e "o carro da frente eu freiei"). Não entram o filho nem detalhes médicos.
+- Total: 658 s de narração + 43 s de pausas = 11:41.
+- "Alfinetadas" na tela. A narração falada ainda diz "Alfinetas" (parágrafo 45).
+- Silvio Santos: nenhuma imagem nova chegou depois do último lote.
