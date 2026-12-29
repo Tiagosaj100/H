@@ -22,7 +22,7 @@ Fontes complementares: seus envios (Folha, Tribuna, tv.wordpress e a matéria de
 - O Circo Encantado da Jacky com disco de ouro em dois meses; Jacky, Yes!; Amor Virtual.
 - Contrato com a Estrela; Maquiadinha da Jacky; Bebê no Cavalinho; kit de atividades.
 - Papo Sério (Rádio Iguatemi), Território Livre (Rede 21), Espaço Interior e Alphamotor (TV Alphaville), Território com Jackeline Petkovic (ClicTV/UOL).
-- O Curral (Record); Raul Gil; A Fazenda recusado em 2011; Super Viajante e Alfinetas (CNT); Hora do Horror; Plantão Animal (RedeTV!, 2016); Trilha de Sexta (R7, 2020).
+- O Curral (Record); Raul Gil; A Fazenda recusado em 2011; Super Viajante e Alfinetadas (CNT); Hora do Horror; Plantão Animal (RedeTV!, 2016); Trilha de Sexta (R7, 2020).
 - Ensaios para Noivas (2002) e VIP (2007).
 - Trabalhos sociais: Criança ajuda criança (GRENDACC, 2003), Amor à criança especial, Jacky Brasil, Anjos da Moda (2013), Casas André Luíz, desfile da APAE.
 

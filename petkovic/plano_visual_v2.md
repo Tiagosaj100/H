@@ -108,5 +108,5 @@ Faltando: Silvio Santos (P8), foto de Jackeline no Raul Gil (P22), Maquiadinha (
   - Antes do parágrafo 20: ligação ao vivo de quiz, 7 s.
   - Antes do parágrafo 22: entrevista ao Programa do Ratinho, 20 s ("estava a 90 por hora" e "o carro da frente eu freiei"). Não entram o filho nem detalhes médicos.
 - Total: 658 s de narração + 43 s de pausas = 11:41.
-- "Alfinetadas" na tela. A narração falada ainda diz "Alfinetas" (parágrafo 45).
+- "Alfinetadas" na tela e no texto da narração (parágrafo 45). O áudio atual ainda diz "Alfinetas": é preciso gerar esse trecho de novo no ElevenLabs e realinhar as legendas.
 - Silvio Santos: nenhuma imagem nova chegou depois do último lote.
