@@ -2,36 +2,32 @@
   "narrationDur": 658.051,
   "pauses": [
     {
-      "p": 7,
-      "n": 110.35,
+      "n": 110.6,
       "clip": "clips/pausa_fantasia.mp4",
       "label": "Fantasia · som do programa",
       "text": "",
-      "d": 8.0
+      "d": 5.0
     },
     {
-      "p": 11,
-      "n": 197.71,
+      "n": 179.6,
       "clip": "clips/pausa_pilot.mp4",
       "label": "Bom Dia & Cia · abertura",
-      "text": "",
-      "d": 8.0
+      "text": "Auê Auê, tema de abertura",
+      "d": 5.0
     },
     {
-      "p": 20,
-      "n": 428.72,
+      "n": 428.8,
       "clip": "clips/pausa_quiz.mp4",
       "label": "Ligação ao vivo",
       "text": "",
-      "d": 7.0
+      "d": 4.0
     },
     {
-      "p": 22,
-      "n": 495.72,
+      "n": 496.3,
       "clip": "clips/pausa_entrevista.mp4",
       "label": "Entrevista · Programa do Ratinho",
       "text": "Jackeline fala sobre o acidente",
-      "d": 20.0
+      "d": 6.0
     }
   ]
 }

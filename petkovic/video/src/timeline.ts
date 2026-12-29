@@ -1,7 +1,7 @@
 import timing from './timing.json';
 import pausesFile from './pauses.json';
 
-export type Pause = {p: number; n: number; d: number; clip: string; label: string; text: string};
+export type Pause = {n: number; d: number; clip: string; label: string; text: string};
 
 // Pausas ordenadas pela posição na narração. Em cada pausa a fala para e entra o áudio original do trecho.
 export const PAUSES: Pause[] = [...(pausesFile.pauses as Pause[])].sort((a, b) => a.n - b.n);
@@ -31,10 +31,4 @@ export function nOf(vt: number): number | null {
     off += q.d;
   }
   return vt - off;
-}
-
-// Início de um parágrafo na narração. Se há pausa antes dele, a cena começa no ponto da pausa.
-export function paraStartN(p: number, paraS: number): number {
-  const q = PAUSES.find((o) => o.p === p);
-  return q ? q.n : paraS - 0.3;
 }
