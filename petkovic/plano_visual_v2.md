@@ -80,3 +80,22 @@ Tempos são do áudio gerado (10:58).
 - Abertura sem vinheta de capa: começa com trecho do Bom Dia & Cia, trecho de jogo e a selfie com o nome.
 - Acidente: foto do carro, trecho da notícia com o resgate (recorte sem as bordas vermelhas, sem áudio) e dois trechos da entrevista dela, com áudio original.
 - Início do CTA: a capa parada virou trecho de TV com os botões.
+
+## Rodada 3: material recebido e uso
+
+| Item | Arquivo | Uso no vídeo | Observação |
+|---|---|---|---|
+| 1 | Vídeo 36a44ec1 (39 s) | P8, trecho do Bom Dia & Cia | Não aparece o Silvio Santos. Não uso como piloto |
+| 2 | Print da Veja (21/6/2000) | P11, recorte do cabeçalho e do primeiro parágrafo | A matéria é de 2000. A legenda diz 2000 |
+| 3 | Capas dos quatro discos | P14, quatro capas | |
+| 4 | Cartaz do Didi | P18 | |
+| 5 | Print do Raul Gil com uma criança | Não usado | Não é ela. Tem nome de criança visível. Falta foto dela no Raul Gil |
+| 6 | Cartazes da Tartaruga Manuelita e de Mamãe, Virei um Peixe | P12, dublagem | O cartaz de Mamãe traz o crédito de dublagem. O da Tartaruga não traz |
+| 7 | Foto de boneca | Não usado | É uma Barbie, de marca, e parece imagem gerada ou de banco. Não é a Maquiadinha. Falta a foto da Maquiadinha |
+| 8 | Print do A Chance (não é Quiz TV) | P23 | Usado como A Chance. Falta a foto do Quiz TV da MTV, que está no logo |
+| 9 | Foto no Plantão Animal | P24 | |
+| 10 | Foto de vestido preto | P25, "Desfile de moda" | Não é prova do Anjos da Moda nem do APAE. Foto pequena (168x299) |
+| 11 | Grade de logos | P12, P20, P22, P23 | Logo "Alfinetadas" lido, a narração diz "Alfinetas". Confirmar a grafia |
+| 12 | Print do Fantasia e vídeo de 10:22 | P6, P7 e P5 | Trechos do Fantasia (320x240, baixa resolução) |
+
+Faltando: Silvio Santos (P8), foto de Jackeline no Raul Gil (P22), Maquiadinha (P16), Quiz TV da MTV (P23), Trilha de Sexta (P24), campanhas (P25).
